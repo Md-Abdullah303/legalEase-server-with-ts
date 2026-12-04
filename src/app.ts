@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { routerHandler } from "./routes/route";
+import { globalErrorHandler } from "./middleware/errorHandler";
 
 const app = express();
 
@@ -21,5 +22,6 @@ app.get("/", (req, res) => {
 
 // All routes
 app.use("/", routerHandler);
+app.use(globalErrorHandler);
 
 export default app;

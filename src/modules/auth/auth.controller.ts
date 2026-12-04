@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { authService } from "./auth.service";
+import { AppError } from "../../middleware/errorHandler";
 
 const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -7,17 +8,14 @@ const register = async (req: Request, res: Response, next: NextFunction) => {
 
     console.log(result);
 
-    res.status(200).json({
-      success: true,
-      message: "Register success fully",
-      data: result,
-    });
+    // res.status(200).json({
+    //   success: true,
+    //   message: "Register success fully",
+    //   data: result,
+    // });
+    throw new AppError(400, "validation faliaure");
   } catch (error: any) {
-    res.status(400).json({
-      success: false,
-      message: error?.message,
-      data: error,
-    });
+    next(error);
   }
 };
 
